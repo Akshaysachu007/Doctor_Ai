@@ -1,0 +1,237 @@
+/* Ask Question Container - Elegant Centered Card */
+.ask-question-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle background accent glow */
+.ask-question-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(59, 130, 246, 0.08) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ask-question-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Title - Sophisticated Typography */
+.ask-question-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 32px;
+  text-align: center;
+  letter-spacing: 1.2px;
+  background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  animation: titleFadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) ease-out;
+}
+
+@keyframes titleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Input - Modern Floating Edge Design */
+.ask-question-input {
+  width: 100%;
+  max-width: 520px;
+  padding: 18px 24px;
+  font-size: 16px;
+  color: #f1f5f9;
+  background: rgba(30, 41, 59, 0.7);
+  border: 1.5px solid rgba(148, 163, 184, 0.15);
+  border-radius: 14px;
+  outline: none;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(12px);
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  letter-spacing: 0.3px;
+}
+
+.ask-question-input::placeholder {
+  color: rgba(148, 163, 184, 0.5);
+}
+
+.ask-question-input:focus {
+  border-color: rgba(59, 130, 246, 0.6);
+  background: rgba(30, 41, 59, 0.85);
+  box-shadow: 
+    0 8px 30px rgba(59, 130, 246, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.ask-question-input:hover:not(:focus) {
+  border-color: rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 59, 0.75);
+}
+
+/* Button - Premium Gradient with Glow */
+.ask-question-button {
+  margin-top: 24px;
+  padding: 16px 52px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.8px;
+  box-shadow: 
+    0 6px 24px rgba(59, 130, 246, 0.35),
+    0 2px 8px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.ask-question-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.ask-question-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 10px 35px rgba(59, 130, 246, 0.45),
+    0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.ask-question-button:hover:not(:disabled)::before {
+  left: 100%;
+}
+
+.ask-question-button:active:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 
+    0 4px 18px rgba(59, 130, 246, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.ask-question-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.2);
+}
+
+/* Loading State - Elegant Pulse */
+.ask-question-loading {
+  margin-top: 28px;
+  font-size: 15px;
+  color: #94a3b8;
+  text-align: center;
+  letter-spacing: 0.5px;
+  animation: pulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Answer - Refined Display with Subtle Accent */
+.ask-question-answer {
+  margin-top: 28px;
+  font-size: 15px;
+  color: #e2e8f0;
+  text-align: center;
+  line-height: 1.7;
+  letter-spacing: 0.3px;
+  padding: 20px 28px;
+  background: rgba(30, 41, 59, 0.5);
+  border-radius: 12px;
+  border-left: 3px solid #3b82f6;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+  animation: answerSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) ease-out;
+  max-width: 560px;
+}
+
+@keyframes answerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ask-question-answer strong {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 640px) {
+  .ask-question-title {
+    font-size: 28px;
+    margin-bottom: 24px;
+  }
+
+  .ask-question-input {
+    padding: 16px 20px;
+    max-width: 100%;
+  }
+
+  .ask-question-button {
+    padding: 14px 40px;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .ask-question-answer {
+    padding: 16px 20px;
+    max-width: 100%;
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Sora:wght@500;600;700;800&display=swap');
+
+
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background: linear-gradient(180deg, #2e354a 0%, #303238 100%);
+  color: #f5f7ff;
+  padding: 24px 20px;
+  overflow-y: auto;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.18);
+  
+  font-family: 'Manrope', sans-serif;
+  font-weight: 500;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Custom scrollbar for premium feel */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: rgba(30, 30, 48, 0.3);
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  transition: background 0.2s ease;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.sidebar-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 12px;
+  letter-spacing: 0.3px;
+  color: #f8fafc;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Search Container */
+.search-container {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+  font-size: 15px;
+  transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 13px 14px 13px 42px;
+  font-size: 14px;
+  color: #f1f5f9;
+  background: rgba(30, 30, 48, 0.5);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(8px);
+  box-shadow: 
+    0 2px 12px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  letter-spacing: 0.2px;
+}
+
+.search-container input::placeholder {
+  color: rgba(148, 163, 184, 0.45);
+}
+
+.search-container input:focus {
+  border-color: rgba(232, 242, 140, 0.5);
+  background: rgba(30, 30, 48, 0.7);
+  box-shadow: 
+    0 4px 18px rgba(232, 242, 140, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.search-container input:focus ~ .search-icon {
+  color: #e8f28c;
+}
+
+.search-container input:hover:not(:focus) {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(30, 30, 48, 0.6);
+}
+
+.document-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.document-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: rgba(30, 30, 48, 0.6);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  gap: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.document-item:hover {
+  background-color: rgba(45, 45, 70, 0.8);
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.document-item.active {
+  background-color: #e8f28c;
+  color: #1a1a2e;
+  font-weight: 600;
+  border: 1px solid rgba(47, 98, 252, 0.3);
+  box-shadow: 0 4px 12px rgba(47, 98, 252, 0.15);
+  position: relative;
+}
+
+.document-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: linear-gradient(180deg, #e8f28c 0%, #d4e078 100%);
+  border-radius: 2px 0 0 2px;
+  box-shadow: 0 0 8px rgba(232, 242, 140, 0.5);
+}
+
+.doc-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+  color: #cbd5e1;
+  transition: color 0.2s ease;
+}
+
+.document-item.active .doc-title {
+  color: #1a1a2e;
+}
+
+.delete-button {
+  background: transparent;
+  border: none;
+  color: #ff6b6b;
+  cursor: pointer;
+  font-size: 15px;
+  flex-shrink: 0;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 4px;
+  border-radius: 4px;
+  opacity: 0.85;
+}
+
+.delete-button:hover {
+  color: #ff3d3d;
+  transform: scale(1.15);
+  background-color: rgba(255, 77, 77, 0.08);
+  opacity: 1;
+}
+
+.document-item.active .delete-button {
+  color: #d63030;
+}
+
+/* Empty state when no documents */
+.document-list:empty::after {
+  content: 'No documents found';
+  display: block;
+  padding: 16px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+  background: rgba(30, 30, 48, 0.4);
+  border-radius: 8px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+}

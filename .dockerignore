@@ -1,0 +1,9 @@
+__pycache__
+*.pyc
+venv
+.env
+.git
+frontend/node_modules
+hf_models_cache/
+chroma_models_cache/
+chroma_db_storage/

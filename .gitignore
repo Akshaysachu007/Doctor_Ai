@@ -1,0 +1,11 @@
+# Ignore AI model caches
+hf_models_cache/
+chroma_models_cache/
+
+# Ignore local databases
+chroma_db_storage/
+
+# Ignore local environment variables
+.env
+
+media/
